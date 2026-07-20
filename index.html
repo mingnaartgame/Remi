@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幫Remi洗碗 🧼</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+        }
+        .game-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            border: 4px solid #ffb6c1;
+            width: 320px;
+        }
+        h1 {
+            color: #ff6b8b;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .score {
+            font-size: 20px;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .dish-area {
+            font-size: 80px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            position: relative;
+        }
+        .dish-area:active {
+            transform: scale(0.9);
+        }
+        .bubble-effect {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(1.4); }
+        }
+        .btn-wash {
+            background-color: #ff6b8b;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.3);
+            transition: all 0.2s;
+            margin-top: 15px;
+        }
+        .btn-wash:hover {
+            background-color: #ff5276;
+            box-shadow: 0 6px 15px rgba(255, 107, 139, 0.5);
+        }
+        .btn-wash:active {
+            transform: scale(0.95);
+        }
+        .status {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #888;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>幫Remi洗碗✨</h1>
+        <div class="score">已洗淨：<span id="score-count">0</span> 個</div>
+        
+        <div class="dish-area" id="dish" onclick="washDish()">
+            🍽️
+        </div>
+
+        <button class="btn-wash" onclick="washDish()">刷洗！🧼</button>
+        <div class="status" id="status-text">趁Remi去補習，快來幫忙！</div>
+    </div>
+
+    <script>
+        let count = 0;
+        const dishes = ['🍽️', '🥣', '🥛', '☕', '🍷'];
+        const bubbleEmojis = ['🫧', '✨', '💧'];
+        const praises = ['Remi很開心！✨', 'Remi說棒！🌟', '亮到發光Remi表示開心！🥰', 'Remi補習馬上回來！💪', 'Remi幫你加油！🎉'];
+
+        const dishElement = document.getElementById('dish');
+        const scoreElement = document.getElementById('score-count');
+        const statusElement = document.getElementById('status-text');
+
+        function washDish() {
+            count++;
+            scoreElement.innerText = count;
+
+            // 隨機換下一個餐具
+            const randomDish = dishes[Math.floor(Math.random() * dishes.length)];
+            dishElement.innerText = randomDish;
+
+            // 隨機噴出泡泡特效
+            createBubble();
+
+            // 隨機顯示讚美稱讚
+            const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+            statusElement.innerText = randomPraise;
+        }
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble-effect');
+            
+            // 隨機選泡泡圖案
+            bubble.innerText = bubbleEmojis[Math.floor(Math.random() * bubbleEmojis.length)];
+            
+            // 隨機泡泡位置
+            const randomX = (Math.random() - 0.5) * 80;
+            const randomY = (Math.random() - 0.5) * 40;
+            bubble.style.left = `calc(50% + ${randomX}px)`;
+            bubble.style.top = `calc(50% + ${randomY}px)`;
+            
+            dishElement.appendChild(bubble);
+
+            // 動畫結束後自動刪除元素，避免卡頓
+            setTimeout(() => {
+                bubble.remove();
+            }, 600);
+        }
+    </script>
+
+</body>
+</html>
